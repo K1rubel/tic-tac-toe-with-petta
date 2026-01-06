@@ -1,13 +1,13 @@
-!(import! &self ../helpers)
+!(import! &self ./helpers)
 ;; ---------------------------------------------------------
 ;; MINIMAX PLAYER (Optimized Entry Point)
 ;; ---------------------------------------------------------
 
 (= (minimax-player $bs $player)
-   (let* (($opponent (get-opponent $player))
-          ($empty-indices (get-empty-cells $bs 0))
+   (let* (($opponent (get-opponent $player)) 
+          ($empty-indices (get-empty-cells $bs 0)) 
           ;; OPTIMIZATION: Sort moves (Center > Corners > Edges)
-          ($sorted-indices (sort-moves $empty-indices))
+          ($sorted-indices (sort-moves $empty-indices)) 
           ($best-idx (find-best-move-loop $bs $sorted-indices -1000 -1 -1000 1000 $player $opponent)))
      
      (replace-by-index $bs $player $best-idx)))
@@ -76,7 +76,7 @@
 ;; FAST HELPERS
 ;; ---------------------------------------------------------
 
-;; 1. Efficient Empty Cells (O(N) - No accumulators)
+; ;; 1. Efficient Empty Cells (O(N) - No accumulators)
 (= (get-empty-cells $bs $index)
    (if (== $bs ())
        ()
@@ -98,10 +98,8 @@
                 (cons-atom $h (intersect-order $t $available))
                 (intersect-order $t $available)))))
 
+
 ;; Keep your existing helpers:
 ;; evaluate-board, get-winner, check-line, get-nth, replace-by-index, get-opponent, max, min
-
-; !(minimax-player (E E E E X E E O E) X)
-; !(minimax-player (X E E E X E E O E) X)
-; !(minimax-player (X E X E X E E O E) X)
-; !(minimax-player (X E X E X E X O E) X)
+!(minimax-player (E E E E E E E E E) X)
+!(minimax-player (E E E E X E E E E) X)
