@@ -7,7 +7,7 @@
                     (get-empty-cells $t $carry (+ $counter 1)))
                 (get-empty-cells $t $acc (+ $counter 1))))))
 
-(=  (replace-by-index $bs $icon $index)
+(= (replace-by-index $bs $icon $index)
     (let ($h $t) (decons-atom $bs)
         (if (== $index 0)
             (cons-atom $icon $t)
@@ -118,15 +118,15 @@
 (= (prioritize-center $indices)
    (if (is-member 4 $indices)
        ;; If 4 is available, put it first, followed by the rest (minus 4)
-       (cons-atom 4 (remove-atom $indices 4))
+       (cons-atom 4 (removeatom $indices 4))
        ;; Otherwise, leave as is
        $indices))
 
 ;; Helper to remove an item from a list (for the move ordering)
-(= (remove-atom $list $target)
+(= (removeatom $list $target)
    (if (== $list ())
        ()
        (let ($h $t) (decons-atom $list)
             (if (== $h $target)
                 $t
-                (cons-atom $h (remove-atom $t $target))))))                
+                (cons-atom $h (removeatom $t $target))))))                
